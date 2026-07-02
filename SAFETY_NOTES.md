@@ -24,12 +24,22 @@ data, credentials, or infrastructure details.
 Independently of the sanitization above, the pipeline enforces query safety at
 runtime — see [docs/sql-guardrails.md](docs/sql-guardrails.md):
 
-- read-only, single-statement queries only;
-- no `SELECT *`, JOINs must have `ON`, no cartesian joins;
+- read-only, single-statement queries only (checked on a normalized string that
+  blanks literals and strips comments, so keywords inside data can't trigger or
+  hide a rule);
+- no `SELECT *` (including qualified `alias.*`); no implicit comma joins; JOINs
+  must have `ON`; always-true/constant/self-referential join conditions rejected;
 - only tables the retriever surfaced may be queried;
-- a time filter is required by default;
-- `LIMIT` is injected/clamped; an `EXPLAIN` row budget bounds scan cost;
+- every query must be filtered (`WHERE`), and queries against high-volume/event
+  tables must include a real time predicate on a temporal column;
+- `LIMIT` is injected/clamped (offset,count and multiple-LIMIT forms rejected);
+  an `EXPLAIN` row budget (product of per-table estimates) bounds scan cost and
+  **fails closed** on unknown estimates;
 - execution is timeout-bounded.
+
+These are **heuristic** checks (not a full SQL parser) — defense-in-depth for a
+synthetic showcase, not a complete SQL firewall. See
+[docs/sql-guardrails.md](docs/sql-guardrails.md).
 
 ## If you fork or extend this
 

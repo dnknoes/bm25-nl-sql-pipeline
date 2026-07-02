@@ -70,8 +70,11 @@ Document text per corpus:
 
 [src/retrieval/retrieve.ts](../src/retrieval/retrieve.ts):
 
-1. **Tables** — BM25-rank the table corpus for the question; take the top
-   `maxTables` (candidate floor of 5 so a terse question still yields options).
+1. **Tables** — BM25-rank the table corpus for the question and take the top
+   `max(5, maxTables)` *scoring* candidates (the floor widens the shortlist when
+   scores exist). Note this ranks among tables that actually match query terms —
+   an empty or all-stopword question produces no scores and therefore no tables;
+   it does not manufacture a fixed minimum.
 2. **Columns** — for each chosen table, re-score the column corpus with
    `"<question> <table name>"` and keep the top `maxColumnsPerTable`. Scoping the
    re-score by table name biases toward that table's own columns.

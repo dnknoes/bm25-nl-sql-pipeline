@@ -47,6 +47,21 @@ For each case the harness runs the pipeline and records the outcome:
 The reject case is as important as the accept cases: it proves the read-only
 validator actually blocks a write request end-to-end, not just in a unit test.
 
+## Unit coverage of the guardrails
+
+The golden eval covers end-to-end *outcomes*; the Vitest suite
+([tests/pipeline.test.ts](tests/pipeline.test.ts)) pins each individual guardrail
+so a regression turns the suite red. It asserts rejects for: writes, unqualified
+and qualified (`alias.*`) stars, unknown tables, implicit comma joins, JOIN
+without `ON`, always-true/constant/self-referential `ON` conditions, two real
+statements, the MySQL `LIMIT offset,count` form, multiple `LIMIT`s, non-numeric
+`LIMIT`, and a high-volume/event-table query with no time predicate. It asserts
+accepts for: a valid FK join, a semicolon inside a string literal, a benign
+trailing comment, a high-volume table with a temporal predicate, and a
+low-volume table with a plain `WHERE`. It also verifies LIMIT injection and
+clamping (incl. `LIMIT n OFFSET m`), and the EXPLAIN guard's product-based
+fan-out rejection and fail-closed behavior on unknown estimates.
+
 ## Determinism
 
 Because the LLM and DB are deterministic mocks, the eval is fully reproducible —

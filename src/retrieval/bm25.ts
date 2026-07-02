@@ -62,8 +62,9 @@ export function scoreBm25(index: Bm25Index, query: string): Map<string, number> 
     if (!posting) continue;
     for (const [docId, f] of posting) {
       const dl = index.dl.get(docId) || 0;
+      // denom is always > 0 here: f >= 1 (term is in this doc's posting) and K1 > 0.
       const denom = f + K1 * (1 - B + B * (dl / (index.avgdl || 1)));
-      const termScore = idf * ((f * (K1 + 1)) / (denom || 1));
+      const termScore = idf * ((f * (K1 + 1)) / denom);
       scores.set(docId, (scores.get(docId) || 0) + termScore);
     }
   }

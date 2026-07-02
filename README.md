@@ -32,6 +32,12 @@ This project solves (1) with a small, transparent **BM25 lexical retriever** ove
 the data dictionary, and (2) with a **static, dependency-free SQL validator** plus
 an **EXPLAIN row-budget guard**.
 
+> The validator is **heuristic, not a full SQL parser** — a pragmatic
+> defense-in-depth guardrail for a synthetic showcase, not a complete SQL
+> firewall or an injection-safety guarantee. See
+> [docs/sql-guardrails.md](docs/sql-guardrails.md) for exactly what it does and
+> its documented limitations.
+
 ---
 
 ## Pipeline at a glance
@@ -49,8 +55,9 @@ question
 [3] generate   LLM writes ONE read-only SELECT, following the plan
    │
    ▼
-[4] validate   static guardrails: read-only, single-statement, no SELECT *,
-   │           JOIN-has-ON, no cartesian, known-tables, time-window, LIMIT
+[4] validate   static guardrails: read-only, single-statement, no SELECT *
+   │           (incl. alias.*), no implicit/cartesian joins, JOIN-has-ON,
+   │           known-tables, time predicate (high-volume tables), bounded LIMIT
    ▼
 [5] guard      EXPLAIN → reject if estimated rows scanned exceed the budget
    │

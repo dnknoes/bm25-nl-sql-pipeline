@@ -37,11 +37,17 @@ and risk before any SQL exists.
 approved plan (authoritative), the retrieved schema, and style-only examples. It
 unwraps the fenced ```sql block, normalizes the trailing semicolon, and hands off
 to `validateSql` — generation and validation are one indivisible step, so unsafe
-SQL can never escape the module. See [docs/sql-guardrails.md](docs/sql-guardrails.md).
+SQL can never escape the module. `validateSql` first runs a length-preserving
+normalization that blanks string literals and strips `--`/`#`/`/* */` comments,
+then applies the heuristic rules (read-only, single-statement, no `SELECT *`/
+`alias.*`, no implicit/cartesian joins, known-tables, time predicate for
+high-volume tables, bounded LIMIT). See [docs/sql-guardrails.md](docs/sql-guardrails.md).
 
 ## EXPLAIN guard + execution (stages 5–6)
 
-The EXPLAIN guard bounds *cost* (rows scanned); the executor bounds *time*
+The EXPLAIN guard bounds *cost* by estimating rows examined as the **product** of
+per-table `rows` estimates (a conservative fan-out proxy, overflow-clamped) and
+**fails closed** if no numeric estimate is parseable; the executor bounds *time*
 (`executionTimeoutMs`). The executor owns no connection lifecycle — it only calls
 the injected `DbAdapter`, so pooling/retries are the adapter's concern
 (dependency inversion).
