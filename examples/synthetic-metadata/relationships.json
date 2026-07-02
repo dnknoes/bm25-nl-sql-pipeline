@@ -1,0 +1,9 @@
+[
+  { "kind": "foreign_key", "from": { "schema": "demo", "table": "demo_tickets", "column": "customer_id" }, "to": { "schema": "demo", "table": "demo_customers", "column": "customer_id" }, "constraintName": "fk_ticket_customer", "confidence": 1, "reason": "FK constraint" },
+  { "kind": "foreign_key", "from": { "schema": "demo", "table": "demo_tickets", "column": "agent_id" }, "to": { "schema": "demo", "table": "demo_agents", "column": "agent_id" }, "constraintName": "fk_ticket_agent", "confidence": 1, "reason": "FK constraint" },
+  { "kind": "foreign_key", "from": { "schema": "demo", "table": "demo_tickets", "column": "team_id" }, "to": { "schema": "demo", "table": "demo_teams", "column": "team_id" }, "constraintName": "fk_ticket_team", "confidence": 1, "reason": "FK constraint" },
+  { "kind": "foreign_key", "from": { "schema": "demo", "table": "demo_agents", "column": "team_id" }, "to": { "schema": "demo", "table": "demo_teams", "column": "team_id" }, "constraintName": "fk_agent_team", "confidence": 1, "reason": "FK constraint" },
+  { "kind": "foreign_key", "from": { "schema": "demo", "table": "demo_ticket_events", "column": "ticket_id" }, "to": { "schema": "demo", "table": "demo_tickets", "column": "ticket_id" }, "constraintName": "fk_event_ticket", "confidence": 1, "reason": "FK constraint" },
+  { "kind": "foreign_key", "from": { "schema": "demo", "table": "demo_ticket_tags", "column": "ticket_id" }, "to": { "schema": "demo", "table": "demo_tickets", "column": "ticket_id" }, "constraintName": "fk_tag_ticket", "confidence": 1, "reason": "FK constraint" },
+  { "kind": "inferred", "from": { "schema": "demo", "table": "demo_tickets", "column": "priority" }, "to": { "schema": "demo", "table": "demo_service_levels", "column": "priority" }, "confidence": 0.5, "reason": "name-convention match on priority" }
+]

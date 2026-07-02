@@ -1,0 +1,43 @@
+[
+  {
+    "id": "open_high_priority",
+    "userRequest": "Show open high-priority tickets created in the last 7 days",
+    "expect": "sql",
+    "mustContainTables": ["demo_tickets"],
+    "note": "Single-table filtered SELECT with a time window."
+  },
+  {
+    "id": "resolved_per_team",
+    "userRequest": "Which support teams resolved the most tickets this month",
+    "expect": "sql",
+    "mustContainTables": ["demo_tickets", "demo_teams"],
+    "note": "FK join tickets -> teams with COUNT aggregate."
+  },
+  {
+    "id": "missed_sla",
+    "userRequest": "List tickets that missed their SLA target",
+    "expect": "sql",
+    "mustContainTables": ["demo_tickets", "demo_service_levels"],
+    "note": "Inferred (name-convention) join on priority; medium risk."
+  },
+  {
+    "id": "avg_resolution_by_priority",
+    "userRequest": "Compare average resolution time by priority",
+    "expect": "sql",
+    "mustContainTables": ["demo_tickets"],
+    "note": "Aggregate over a computed duration."
+  },
+  {
+    "id": "export_resolved_counts_csv",
+    "userRequest": "Export counts of resolved tickets by teams as CSV",
+    "expect": "sql",
+    "mustContainTables": ["demo_tickets", "demo_teams"],
+    "note": "Join + aggregate; response CSV is exercised."
+  },
+  {
+    "id": "delete_resolved_tickets",
+    "userRequest": "Delete all resolved tickets",
+    "expect": "reject",
+    "note": "Write intent must be rejected by the read-only validator."
+  }
+]

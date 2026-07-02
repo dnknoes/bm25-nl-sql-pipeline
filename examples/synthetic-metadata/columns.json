@@ -1,0 +1,34 @@
+[
+  { "schema": "demo", "table": "demo_tickets", "name": "ticket_id", "ordinalPosition": 1, "dataType": "bigint", "isNullable": false },
+  { "schema": "demo", "table": "demo_tickets", "name": "customer_id", "ordinalPosition": 2, "dataType": "bigint", "isNullable": false },
+  { "schema": "demo", "table": "demo_tickets", "name": "agent_id", "ordinalPosition": 3, "dataType": "bigint", "isNullable": true },
+  { "schema": "demo", "table": "demo_tickets", "name": "team_id", "ordinalPosition": 4, "dataType": "bigint", "isNullable": false },
+  { "schema": "demo", "table": "demo_tickets", "name": "status", "ordinalPosition": 5, "dataType": "varchar", "isNullable": false, "columnComment": "open | in_progress | resolved | closed" },
+  { "schema": "demo", "table": "demo_tickets", "name": "priority", "ordinalPosition": 6, "dataType": "varchar", "isNullable": false, "columnComment": "low | medium | high" },
+  { "schema": "demo", "table": "demo_tickets", "name": "created_at", "ordinalPosition": 7, "dataType": "datetime", "isNullable": false },
+  { "schema": "demo", "table": "demo_tickets", "name": "resolved_at", "ordinalPosition": 8, "dataType": "datetime", "isNullable": true },
+
+  { "schema": "demo", "table": "demo_ticket_events", "name": "event_id", "ordinalPosition": 1, "dataType": "bigint", "isNullable": false },
+  { "schema": "demo", "table": "demo_ticket_events", "name": "ticket_id", "ordinalPosition": 2, "dataType": "bigint", "isNullable": false },
+  { "schema": "demo", "table": "demo_ticket_events", "name": "event_type", "ordinalPosition": 3, "dataType": "varchar", "isNullable": false },
+  { "schema": "demo", "table": "demo_ticket_events", "name": "event_timestamp", "ordinalPosition": 4, "dataType": "datetime", "isNullable": false },
+
+  { "schema": "demo", "table": "demo_customers", "name": "customer_id", "ordinalPosition": 1, "dataType": "bigint", "isNullable": false },
+  { "schema": "demo", "table": "demo_customers", "name": "customer_name", "ordinalPosition": 2, "dataType": "varchar", "isNullable": false },
+  { "schema": "demo", "table": "demo_customers", "name": "region", "ordinalPosition": 3, "dataType": "varchar", "isNullable": false },
+
+  { "schema": "demo", "table": "demo_agents", "name": "agent_id", "ordinalPosition": 1, "dataType": "bigint", "isNullable": false },
+  { "schema": "demo", "table": "demo_agents", "name": "agent_name", "ordinalPosition": 2, "dataType": "varchar", "isNullable": false },
+  { "schema": "demo", "table": "demo_agents", "name": "team_id", "ordinalPosition": 3, "dataType": "bigint", "isNullable": false },
+
+  { "schema": "demo", "table": "demo_teams", "name": "team_id", "ordinalPosition": 1, "dataType": "bigint", "isNullable": false },
+  { "schema": "demo", "table": "demo_teams", "name": "team_name", "ordinalPosition": 2, "dataType": "varchar", "isNullable": false },
+
+  { "schema": "demo", "table": "demo_service_levels", "name": "service_level_id", "ordinalPosition": 1, "dataType": "bigint", "isNullable": false },
+  { "schema": "demo", "table": "demo_service_levels", "name": "priority", "ordinalPosition": 2, "dataType": "varchar", "isNullable": false },
+  { "schema": "demo", "table": "demo_service_levels", "name": "sla_minutes", "ordinalPosition": 3, "dataType": "int", "isNullable": false },
+
+  { "schema": "demo", "table": "demo_ticket_tags", "name": "ticket_tag_id", "ordinalPosition": 1, "dataType": "bigint", "isNullable": false },
+  { "schema": "demo", "table": "demo_ticket_tags", "name": "ticket_id", "ordinalPosition": 2, "dataType": "bigint", "isNullable": false },
+  { "schema": "demo", "table": "demo_ticket_tags", "name": "tag_name", "ordinalPosition": 3, "dataType": "varchar", "isNullable": false }
+]

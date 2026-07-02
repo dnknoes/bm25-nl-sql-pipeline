@@ -1,0 +1,33 @@
+{
+  "name": "bm25-nl-sql-pipeline",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "author": "dnknoes",
+  "description": "BM25 NL-to-SQL Pipeline — a local, synthetic showcase of hand-built lexical retrieval, planning, SQL generation, and read-only guardrails.",
+  "keywords": [
+    "bm25",
+    "lexical-retrieval",
+    "text-to-sql",
+    "nl-to-sql",
+    "information-retrieval",
+    "sql-guardrails",
+    "typescript",
+    "local-first"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "demo": "tsx scripts/run-demo-query.ts",
+    "eval": "tsx scripts/run-golden-eval.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^24.8.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  }
+}

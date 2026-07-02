@@ -1,0 +1,30 @@
+[
+  {
+    "id": "tickets_by_status_recent",
+    "sql": "SELECT t.status, COUNT(*) AS ticket_count\nFROM demo_tickets t\nWHERE t.created_at >= DATE_SUB(NOW(), INTERVAL 7 DAY)\nGROUP BY t.status\nORDER BY ticket_count DESC\nLIMIT 100;"
+  },
+  {
+    "id": "open_high_priority_tickets",
+    "sql": "SELECT t.ticket_id, t.priority, t.created_at\nFROM demo_tickets t\nWHERE t.status = 'open' AND t.priority = 'high' AND t.created_at >= DATE_SUB(NOW(), INTERVAL 30 DAY)\nORDER BY t.created_at DESC\nLIMIT 100;"
+  },
+  {
+    "id": "tickets_resolved_per_team",
+    "sql": "SELECT tm.team_name, COUNT(*) AS resolved_count\nFROM demo_tickets t\nJOIN demo_teams tm ON t.team_id = tm.team_id\nWHERE t.resolved_at >= DATE_SUB(NOW(), INTERVAL 30 DAY)\nGROUP BY tm.team_name\nORDER BY resolved_count DESC\nLIMIT 25;"
+  },
+  {
+    "id": "avg_resolution_by_priority",
+    "sql": "SELECT t.priority, AVG(TIMESTAMPDIFF(MINUTE, t.created_at, t.resolved_at)) AS avg_resolution_minutes\nFROM demo_tickets t\nWHERE t.resolved_at >= DATE_SUB(NOW(), INTERVAL 30 DAY)\nGROUP BY t.priority\nORDER BY avg_resolution_minutes DESC\nLIMIT 10;"
+  },
+  {
+    "id": "tickets_missed_sla",
+    "sql": "SELECT t.ticket_id, t.priority, sl.sla_minutes\nFROM demo_tickets t\nJOIN demo_service_levels sl ON t.priority = sl.priority\nWHERE t.resolved_at >= DATE_SUB(NOW(), INTERVAL 30 DAY)\n  AND TIMESTAMPDIFF(MINUTE, t.created_at, t.resolved_at) > sl.sla_minutes\nORDER BY t.created_at DESC\nLIMIT 100;"
+  },
+  {
+    "id": "ticket_events_recent",
+    "sql": "SELECT e.event_type, COUNT(*) AS event_count\nFROM demo_ticket_events e\nWHERE e.event_timestamp >= DATE_SUB(NOW(), INTERVAL 7 DAY)\nGROUP BY e.event_type\nORDER BY event_count DESC\nLIMIT 50;"
+  },
+  {
+    "id": "top_tags_last_month",
+    "sql": "SELECT tg.tag_name, COUNT(*) AS tag_count\nFROM demo_ticket_tags tg\nJOIN demo_tickets t ON tg.ticket_id = t.ticket_id\nWHERE t.created_at >= DATE_SUB(NOW(), INTERVAL 30 DAY)\nGROUP BY tg.tag_name\nORDER BY tag_count DESC\nLIMIT 25;"
+  }
+]

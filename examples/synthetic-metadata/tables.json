@@ -1,0 +1,9 @@
+[
+  { "schema": "demo", "name": "demo_tickets", "approxRowCount": 5000, "tableComment": "Support tickets created by customers, with status, priority, and created/resolved timestamps." },
+  { "schema": "demo", "name": "demo_ticket_events", "approxRowCount": 20000, "tableComment": "Timestamped lifecycle events for each ticket." },
+  { "schema": "demo", "name": "demo_customers", "approxRowCount": 800, "tableComment": "Customers who open tickets." },
+  { "schema": "demo", "name": "demo_agents", "approxRowCount": 50, "tableComment": "Support agents who resolve tickets." },
+  { "schema": "demo", "name": "demo_teams", "approxRowCount": 8, "tableComment": "Support teams that agents belong to." },
+  { "schema": "demo", "name": "demo_service_levels", "approxRowCount": 3, "tableComment": "SLA targets in minutes per priority." },
+  { "schema": "demo", "name": "demo_ticket_tags", "approxRowCount": 6000, "tableComment": "Tags applied to tickets." }
+]
